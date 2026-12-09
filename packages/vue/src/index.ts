@@ -21,3 +21,4 @@ export * from './components/header.vue';
 export * from './components/hero.vue';
 export * from './components/pricing.vue';
 export { default as NativeStudio } from './components/native-studio.vue';
+export * from './components/native-studio-v2';
