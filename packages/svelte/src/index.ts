@@ -21,3 +21,4 @@ export * from './components/header.svelte';
 export * from './components/hero.svelte';
 export * from './components/pricing.svelte';
 export { default as NativeStudio } from './components/native-studio.svelte';
+export * from './components/native-studio-v2';
