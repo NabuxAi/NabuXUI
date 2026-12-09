@@ -115,6 +115,9 @@
             </div>
 
             <div class="welcome-ctas">
+                <x-nx::button variant="secondary" size="lg" href="{{ route('design.resources') }}">
+                    {{ $say('Design resources', 'منابع طراحی') }}
+                </x-nx::button>
                 <x-nx::button variant="primary" size="lg" magnetic effect="shine" icon="sparkles" href="{{ route('components.catalog') }}">
                     {{ $say('Explore the components', 'گشت‌وگذار در کامپوننت‌ها') }}
                 </x-nx::button>
