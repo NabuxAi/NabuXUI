@@ -84,3 +84,4 @@ export * from './blocks/micro-fx';
 
 // The framework-agnostic helpers, for pages that need them directly.
 export { theme, transition, toasts, type ToastInput, type ToastTone } from '@nabuxai/ui-core';
+export * from './components/native-studio';

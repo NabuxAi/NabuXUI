@@ -1,0 +1,16 @@
+@layer nx.components {
+.nx-studio-demo{display:grid;gap:1rem;padding:1.25rem;border:1px solid var(--nx-border);border-radius:1.25rem;background:var(--nx-surface);color:var(--nx-text);--studio-accent:#b99a60}
+.nx-studio-demo button{font:inherit;color:inherit;background:var(--nx-surface);border:1px solid var(--nx-border);border-radius:.7rem;padding:.65rem .9rem;cursor:pointer}
+.nx-studio-demo button:focus-visible,.nx-studio-demo input:focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}
+.nx-studio-demo button[aria-pressed=true]{background:color-mix(in srgb,var(--studio-accent) 22%,var(--nx-surface));border-color:var(--studio-accent)}
+.nx-studio-controls{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+.nx-studio-controls label{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.nx-studio-lane{display:grid;grid-template-columns:5rem 1fr;gap:.75rem;align-items:center}
+.nx-studio-lane>span{height:1.5rem;border-bottom:1px solid var(--nx-border)}
+.nx-studio-lane i{display:block;width:1rem;height:1rem;border-radius:50%;background:var(--studio-accent);transition:margin-inline-start var(--studio-duration,900ms) var(--studio-ease,linear)}
+.nx-studio-demo[data-end=true] .nx-studio-lane i{margin-inline-start:calc(100% - 1rem)}
+.nx-studio-vector{display:grid;place-items:center;min-height:10rem;background:radial-gradient(ellipse,color-mix(in srgb,var(--studio-accent) 15%,transparent),transparent 70%)}
+.nx-studio-slide{min-height:10rem;display:grid;align-content:center;gap:.8rem;background:radial-gradient(ellipse at top right,color-mix(in srgb,var(--studio-accent) 25%,transparent),transparent 70%);border:1px solid var(--nx-border);border-radius:1rem;padding:1.2rem}
+.nx-studio-slide strong{font-size:clamp(1.5rem,5vw,3rem);line-height:1.1}.nx-studio-progress{height:.4rem;border-radius:1rem;background:var(--nx-border);overflow:hidden}.nx-studio-progress i{display:block;height:100%;background:var(--studio-accent);transition:width .25s}
+@media(prefers-reduced-motion:reduce){.nx-studio-demo *{transition:none!important;animation:none!important}}
+}

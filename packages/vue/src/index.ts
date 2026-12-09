@@ -20,3 +20,4 @@ export * from './components/overlay.vue';
 export * from './components/header.vue';
 export * from './components/hero.vue';
 export * from './components/pricing.vue';
+export { default as NativeStudio } from './components/native-studio.vue';
