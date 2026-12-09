@@ -1,4 +1,9 @@
 @php
+    $lang = request()->query('lang');
+    if (in_array($lang, ['fa', 'en'], true)) {
+        session(['locale' => $lang]);
+        app()->setLocale($lang);
+    }
     $fa = app()->getLocale() === 'fa';
     $say = fn ($en, $faText) => $fa ? $faText : $en;
     $categories = ['all' => $say('All','همه'), 'inspiration' => $say('Design inspiration','الهام طراحی'), 'motion' => $say('Motion & presentation','موشن و ارائه'), 'components' => $say('UI components','کامپوننت‌های رابط کاربری'), 'icons' => $say('Icons & branding','آیکون و هویت بصری')];
