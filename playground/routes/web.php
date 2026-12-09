@@ -7,6 +7,7 @@ Route::get('/', function () {
 });
 
 Route::view('/design-resources', 'design-resources')->name('design.resources');
+Route::view('/design-lab/logos', 'design-logos')->name('design.logos');
 
 Route::get('/livewire', \App\Livewire\Showcase::class);
 Route::get('/livewire/second', \App\Livewire\Second::class);
