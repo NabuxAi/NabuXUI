@@ -49,6 +49,7 @@ body { margin:0; font-family:var(--nx-font-sans,system-ui,sans-serif); color:var
 <select id="dr-filter" aria-label="{{ $say('Category','دسته‌بندی') }}">@foreach($categories as $key => $label)<option value="{{ $key }}">{{ $label }}</option>@endforeach</select>
 </div>
 <div class="dr-toolbar"><a href="{{ route('design.logos', ['lang' => $fa ? 'fa' : 'en']) }}">SVGL · 686 SVG logos</a><a href="{{ url('/components/design-imports/marquee') }}">21st.dev · Marquee demo + source</a></div>
+<p><a href="{{ url('/components/native-studio/motion-gallery') }}">{{ $say('Nabu Native Studio · 15 original demos', 'استودیوی نابو · ۱۵ دموی اختصاصی') }}</a></p>
 <p id="dr-count" role="status">{{ count($resources) }} {{ $say('resources','منبع') }}</p>
 <div class="dr-grid">
 @foreach($resources as $resource)
