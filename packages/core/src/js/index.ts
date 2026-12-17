@@ -19,6 +19,7 @@ export * from './text';
 export * from './toast';
 export * from './theme';
 export * from './view-transition';
+export * from './speculation-rules';
 export * from './charts';
 export * from './effects';
 export * from './glass';

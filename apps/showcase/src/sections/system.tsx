@@ -219,7 +219,10 @@ export function TransitionsSection() {
         react: `import { transition } from '@nabuxai/ui-react';
 
 transition(() => setPage(next), { types: ['forward'] });
-<main className="nx-page">…</main>   // html[data-nx-transition="slide"]`,
+<main className="nx-page">…</main>   // html[data-nx-transition="slide"]
+
+// A link to another document: loaded on hover, crossfaded on arrival (<head>).
+instantPagesHead({ never: ['/logout', '/oauth/*', '/api/*'] });`,
         blade: `{{-- Livewire 4 --}}
 <main class="nx-page" wire:transition.navigate="nx-page">{{ $slot }}</main>
 <a href="/reports" wire:navigate>گزارش‌ها</a>

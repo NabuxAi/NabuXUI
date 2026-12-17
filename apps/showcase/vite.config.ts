@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { instantPagesHead } from '../../packages/core/src/js/speculation-rules';
 
 const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 
@@ -91,8 +92,21 @@ function motionsites(): Plugin {
   };
 }
 
+/*
+ * Instant pages (docs/FRAMEWORKS.md): a same-tab link to another document is
+ * prerendered while the pointer rests on it and crossfaded into. Read from the
+ * core source rather than the package, so the config loads before any build.
+ */
+function instantPages(): Plugin {
+  const [style, rules] = instantPagesHead({ never: ['/*.txt', '/*.webp', '/*.json'] }).split('\n');
+  return {
+    name: 'nabuxui-instant-pages',
+    transformIndexHtml: (html) => html.replace('  </head>', `    ${style}\n    ${rules}\n  </head>`),
+  };
+}
+
 export default defineConfig(({ command }) => ({
-  plugins: [react(), waitForParallelBuilds(), motionsites()],
+  plugins: [react(), waitForParallelBuilds(), motionsites(), instantPages()],
   base: './',
   server: { port: 5199, strictPort: true },
   resolve: {
