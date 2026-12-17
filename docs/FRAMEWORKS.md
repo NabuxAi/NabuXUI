@@ -182,6 +182,76 @@ import '@nabuxai/ui-core/css';       // کل استایل (نسخهٔ min هم �
 4. ویژگی‌های بومی (`popover="auto"`, `popovertarget`, `dir`) در قالب Vue و
    Svelte همان‌طور که هستند رندر می‌شوند؛ چیزی برای شبیه‌سازی لازم نیست.
 
+## صفحه‌های فوری (Instant pages)
+
+برای لینکی که **سند تازه** باز می‌کند (صفحهٔ سرور-رندر، Livewire بدون
+`wire:navigate`، دو اپ جدا روی یک دامنه): مرورگر صفحهٔ بعد را وقتی نشانگر روی
+لینک مکث می‌کند از قبل بار می‌کند (Speculation Rules) و با محوشدنِ ۱۸۰ میلی‌ثانیه‌ای
+وارد آن می‌شود (View Transitions بین دو سند). هر دو فقط اشاره‌اند؛ مرورگری که
+نمی‌شناسدشان مثل همیشه جابه‌جا می‌شود. جابه‌جایی داخل یک سند (Inertia، React
+Router، `wire:navigate`) کار `transition()` است، نه این.
+
+`instantPagesHead()` در `@nabuxai/ui-core` (`packages/core/src/js/speculation-rules.ts`)
+دو خط برای `<head>` برمی‌گرداند: استایل محوشدن (فقط برای
+`prefers-reduced-motion: no-preference`) و `<script type="speculationrules">`.
+**هر دو سند** باید آن را داشته باشند تا محوشدن دیده شود.
+
+```ts
+// vite.config.ts — اپ نمایشی همین را دارد
+import { instantPagesHead } from '@nabuxai/ui-core';
+
+const instantPages = () => ({
+  name: 'instant-pages',
+  transformIndexHtml: (html: string) =>
+    html.replace('</head>', `${instantPagesHead({ never: ['/logout', '/oauth/*', '/api/*'] })}\n</head>`),
+});
+```
+
+گزینه‌ها:
+
+- `never`: نشانی‌هایی که هیچ‌وقت زودتر بار نمی‌شوند؛ `*` یعنی هر رشته‌ای (با
+  `/`) و کوئری نادیده گرفته می‌شود. هر GET که **کاری می‌کند** اینجاست: خروج،
+  شروع و بازگشت OAuth (یک `/authorize` که خودکار تأیید می‌کند و با `code`
+  برمی‌گرداند هرگز نباید زودتر بار شود)، عوض‌کردن زبان، لینک تأیید و دعوت‌نامه و
+  لغو اشتراک، بازگشت از درگاه پرداخت، خروجی و دانلود، شمارندهٔ بازدید، و هرچه
+  صفحه نیست (`/api/*`، `/.well-known/*`، `/livewire/*`).
+- `action`: `prerender` (پیش‌فرض) صفحه را در پس‌زمینه اجرا می‌کند — برای
+  صفحه‌های عمومی که فقط می‌خوانند. `prefetch` فقط HTML را می‌گیرد — برای
+  پنل‌های واردشده و اپ‌هایی که با باز شدن کاری می‌کنند (سوکت باز می‌کنند، چیزی
+  ذخیره می‌کنند).
+- `eagerness`: `moderate` (پیش‌فرض، حدود ۲۰۰ میلی‌ثانیه مکث یا لمس) یا
+  `conservative` (فقط فشار دادن).
+- `only`: فقط لینک‌هایی با این سلکتور (مثلاً `[data-instant]`). `skip`:
+  سلکتورهای بیشتر برای کنار گذاشتن، علاوه بر `skipLinks` (لینک دانلود، لینک با
+  `target` دیگر، `rel="nofollow"`، `#`، `onclick` و هرچه داخل
+  `data-no-prefetch`). در Livewire، `[wire\:navigate]` را هم skip کنید؛ آن لینک
+  را خود Livewire بار می‌کند.
+
+**سمت سرور.** فهرست `never` فقط به مرورگر می‌گوید؛ سرور هم باید همان نشانی‌ها
+را وقتی زودتر خواسته شوند رد کند — قبل از session و هر روت — با `503`،
+`Cache-Control: no-store` و `Vary: Sec-Purpose` (هیچ‌وقت 2xx؛ مرورگر 503 را دور
+می‌اندازد و با کلیک درخواست واقعی را می‌فرستد). `refusesEarlyLoad({ method, path,
+headers }, never)` همین قاعده است:
+
+- «زودتر» یعنی `Sec-Purpose`، `Purpose`، `X-Moz` یا `X-Purpose` با `prefetch`،
+  `prerender` یا `preview` شروع شود.
+- **فقط بارِ خودِ صفحه رد می‌شود**: `Sec-Fetch-Dest` برابر `document` (در فریم
+  `iframe` یا `frame`) یا اصلاً نباشد (مرورگر قدیمی). صفحه‌ای که prerender شده
+  روی **همهٔ** درخواست‌هایش `Sec-Purpose: prefetch;prerender` می‌فرستد —
+  اسکریپت، استایل، تصویر، فونت، fetch و حتی POST — و رد کردن آن‌ها صفحه‌ای را
+  که با کلیک نشان داده می‌شود خراب می‌کند. پس این‌ها همیشه رد نمی‌شوند، حتی به
+  نشانی‌ای از `never`.
+- ناوبریِ زودترِ غیر GET رد می‌شود؛ شمارندهٔ بازدید یا ناوبری زودتر را رد کند
+  یا آن را نشمارد.
+
+```ts
+import { refusesEarlyLoad } from '@nabuxai/ui-core';
+
+if (refusesEarlyLoad({ method: req.method, path: url.pathname, headers: req.headers }, NEVER)) {
+  return new Response(null, { status: 503, headers: { 'Cache-Control': 'no-store', Vary: 'Sec-Purpose' } });
+}
+```
+
 ## سه بلوک، پنج حالت
 
 نمونه‌های React و Blade زیر از کد واقعی مخزن آمده‌اند (دموی نمایشی
