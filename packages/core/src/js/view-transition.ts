@@ -13,7 +13,7 @@ export interface TransitionOptions {
   focus?: Element | null | (() => Element | null);
 }
 
-type Start = (arg: unknown) => { finished: Promise<void>; updateCallbackDone: Promise<void> };
+type Start = (arg: unknown) => { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
 
 function moveFocus(focus: TransitionOptions['focus']) {
   const target = typeof focus === 'function' ? focus() : focus;
@@ -42,6 +42,11 @@ export async function transition(update: () => void | Promise<void>, { types, fo
     // Browsers that know the API but not the object form (types).
     vt = start(update);
   }
+  // A transition skipped by the next one (a second click inside the
+  // crossfade) or by a hidden tab rejects `ready`, though the update still
+  // runs. Nothing here waits on it, so left alone it is an uncaught
+  // AbortError in the page's console.
+  vt.ready.catch(() => {});
 
   try {
     await vt.updateCallbackDone;

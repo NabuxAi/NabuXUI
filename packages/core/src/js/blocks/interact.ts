@@ -1300,7 +1300,7 @@ export function createLightboxStage(el: HTMLElement, options: LightboxStageOptio
 }
 
 const HERO = 'nx-lightbox-hero';
-type ViewTransitionLike = { finished: Promise<void>; updateCallbackDone: Promise<void> };
+type ViewTransitionLike = { ready: Promise<void>; finished: Promise<void>; updateCallbackDone: Promise<void> };
 type StartViewTransition = (update: () => void) => ViewTransitionLike;
 
 function rectMorph(from: DOMRect, to: DOMRect): string {
@@ -1327,6 +1327,9 @@ export async function openLightbox(dialog: HTMLDialogElement, from: HTMLElement 
       if (!dialog.open) dialog.showModal();
       hero()?.style.setProperty('view-transition-name', HERO);
     });
+    // Skipped (another transition started, or the tab is hidden): `ready`
+    // rejects while the update still runs. Expected, not an error.
+    vt.ready.catch(() => {});
     await vt.finished.catch(() => {});
     hero()?.style.removeProperty('view-transition-name');
     dialog.removeAttribute('data-morph');
@@ -1359,6 +1362,9 @@ export async function closeLightbox(dialog: HTMLDialogElement, to: HTMLElement |
       dialog.close();
       to.style.setProperty('view-transition-name', HERO);
     });
+    // Skipped (another transition started, or the tab is hidden): `ready`
+    // rejects while the update still runs. Expected, not an error.
+    vt.ready.catch(() => {});
     await vt.finished.catch(() => {});
     to.style.removeProperty('view-transition-name');
     dialog.removeAttribute('data-morph');
