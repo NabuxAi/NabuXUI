@@ -121,6 +121,9 @@
                 <x-nx::button variant="primary" size="lg" magnetic effect="shine" icon="sparkles" href="{{ route('components.catalog') }}">
                     {{ $say('Explore the components', 'گشت‌وگذار در کامپوننت‌ها') }}
                 </x-nx::button>
+                <x-nx::button variant="secondary" size="lg" magnetic href="{{ $fa ? '/cinema/index.html' : '/cinema/index.en.html' }}">
+                    {{ $say('Cinema templates', 'قالب‌های سینمایی') }}
+                </x-nx::button>
                 <x-nx::button variant="secondary" size="lg" magnetic href="{{ route('admin.dashboard') }}">
                     {{ $say('Open the admin panel', 'پنل مدیریت') }}
                 </x-nx::button>

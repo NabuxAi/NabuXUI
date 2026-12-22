@@ -18,7 +18,7 @@ export async function renderPosters(dir, names = Object.keys(scenes)) {
       await new Promise((ok, no) => { renderer = createRenderer(canvas, scene, { preserve: true, onReady: () => setTimeout(ok), onError: no }); });
       const [camera, target, lens, state, light, focus, shift] = scene.keys[0];
       const made = {};
-      for (const [tail, width, height, offset] of [['', 1440, 810, [shift, 0]], ['-tall', 720, 1440, [0, -0.62]]]) {
+      for (const [tail, width, height, offset] of [['', 1440, 810, [shift, 0]], ['-ltr', 1440, 810, [-shift, 0]], ['-tall', 720, 1440, [0, -0.62]]]) {
         renderer.draw({ camera, target, lens, state, light, focus, time: 3, offset }, { width, height, scale: 1, ratio: 1 });
         made[tail] = canvas.toDataURL('image/webp', 0.72).split(',')[1];
       }

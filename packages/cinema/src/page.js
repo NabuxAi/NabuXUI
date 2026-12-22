@@ -7,6 +7,8 @@ import { scenes } from './scenes/index.js';
  */
 
 const RTL = new Set(['fa', 'ar', 'ckb', 'he', 'ur']);
+/** Films whose words sit in the middle keep the subject there too. */
+const CENTRED = new Set(['subtitle', 'archive']);
 const ENTITIES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 export const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ENTITIES[c]);
 /** Titles carry their emphasis inline: 'It works **while you sleep**'. */
@@ -30,7 +32,7 @@ const shot = ({ key, name, side, first, tall, cls = '' }, inner) => `
 <div class="cx-say${side === -1 ? ' cx-far' : ''}" data-cx-say${first ? ' data-cx-first' : ''}>${inner}</div>
 </section>`;
 
-const opening = (film, extra = '') => shot({ key: 0, name: film.open.chapter ?? film.brand?.name, first: true, cls: 'cx-open' }, `
+const opening = (film, extra = '') => shot({ key: 0, name: film.open.chapter ?? ' ', first: true, cls: 'cx-open' }, `
 <h1>${when(film.open.name, v => `<span class="cx-name"${/^[\x20-\x7e]+$/.test(v) ? ' dir="ltr"' : ''}>${rich(v)}</span>`)}${when(film.open.line, v => ` <span class="cx-line">${rich(v)}</span>`)}</h1>
 ${when(film.open.text, v => `<p>${esc(v)}</p>`)}
 ${extra}${actions(button(film.open.action), button(film.open.second, 'quiet'))}`);
@@ -145,7 +147,7 @@ export function renderFilm(film) {
   if (!scenes[film.scene]) throw new Error(`Unknown scene "${film.scene}". Use one of: ${Object.keys(scenes).join(', ')}`);
   const dir = RTL.has(film.lang) ? 'rtl' : 'ltr';
   const poster = film.posters ? `<picture><source media="(max-aspect-ratio: 86/100)" srcset="${esc(film.posters.tall)}"><img class="cx-poster" src="${esc(film.posters.wide)}" alt="" fetchpriority="high"></picture>` : '';
-  return `<div class="cx cx-${film.template}" lang="${esc(film.lang)}" dir="${dir}" data-cx-scene="${film.scene}"${film.palette ? ` data-cx-palette="${esc(JSON.stringify(film.palette))}"` : ''}${film.hours ? ` data-cx-hours="${film.hours.map(Number).join('-')}"` : ''}${film.accent ? ` style="--cx-accent:${esc(film.accent)}"` : ''}>
+  return `<div class="cx cx-${film.template}" lang="${esc(film.lang)}" dir="${dir}" data-cx-scene="${film.scene}"${CENTRED.has(film.template) ? ' data-cx-centred' : ''}${film.palette ? ` data-cx-palette="${esc(JSON.stringify(film.palette))}"` : ''}${film.hours ? ` data-cx-hours="${film.hours.map(Number).join('-')}"` : ''}${film.accent ? ` style="--cx-accent:${esc(film.accent)}"` : ''}>
 ${when(hud(film), v => `<div class="cx-over">${v}</div>`)}
 <div class="cx-stage" aria-hidden="true">${poster}<canvas data-cx-canvas></canvas>${when(film.hours, () => '<p class="cx-clock" data-cx-clock></p>')}</div>
 <div class="cx-body">${layouts[film.template](film)}</div>
@@ -155,7 +157,7 @@ ${bar(film)}</div>`;
 /** The film as a whole page. `base` is where cinema.js, cinema.css and the posters live. */
 export function renderDocument(film, { base = '.', head = '' } = {}) {
   const at = base.replace(/\/$/, '');
-  const posters = film.posters ?? { wide: `${at}/posters/${film.scene}.webp`, tall: `${at}/posters/${film.scene}-tall.webp` };
+  const posters = film.posters ?? { wide: `${at}/posters/${film.scene}${RTL.has(film.lang) || CENTRED.has(film.template) ? '' : '-ltr'}.webp`, tall: `${at}/posters/${film.scene}-tall.webp` };
   return `<!doctype html>
 <html lang="${esc(film.lang)}" dir="${RTL.has(film.lang) ? 'rtl' : 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#04040b">

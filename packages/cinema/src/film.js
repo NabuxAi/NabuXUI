@@ -84,6 +84,7 @@ export function mountFilm(root, options = {}) {
   if (!scene || !canvas) return () => {};
 
   const palette = options.palette ?? (root.dataset.cxPalette ? JSON.parse(root.dataset.cxPalette) : undefined);
+  const centred = root.hasAttribute('data-cx-centred');
   const rtl = getComputedStyle(root).direction === 'rtl';
   const digits = new Intl.NumberFormat(root.lang || document.documentElement.lang || 'en', { minimumIntegerDigits: 2, useGrouping: false });
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -104,7 +105,7 @@ export function mountFilm(root, options = {}) {
   let time = 0;
   let born = 0;
   let visible = true;
-  let scale = (navigator.deviceMemory ?? 8) <= 4 || innerWidth < 700 ? 0.44 : 0.54;
+  let scale = Number(options.scale ?? root.dataset.cxScale) || ((navigator.deviceMemory ?? 8) <= 4 || innerWidth < 700 ? 0.44 : 0.54);
   let slow = 0;
   let fast = 0;
   let patience = 90;
@@ -178,14 +179,16 @@ export function mountFilm(root, options = {}) {
     t.bead.setAttribute('transform', `translate(${p.x} ${p.y})`);
   };
 
-  const dress = (at, progress) => {
+  const dress = (at, progress, { key, dim }) => {
+    root.toggleAttribute('data-cx-reading', dim > 0.4);
+    if (parts.dial && hand == null) parts.dial.value = key;
     parts.progress.forEach(el => el.style.setProperty('--cx-p', progress.toFixed(4)));
     const name = [...marks].reverse().find(m => at + area.view * 0.5 >= m.top)?.name ?? marks[0]?.name;
     if (name && name !== chapter) { chapter = name; parts.chapter.forEach(el => { el.textContent = name; }); }
     if (parts.clock.length && Number.isFinite(clockTo)) {
-      const minutes = Math.round(lerp(clockFrom, clockTo, progress) * 12) * 5 % 1440;
+      const minutes = (Math.round(lerp(clockFrom, clockTo, progress) / 5) * 5) % 1440;
       const text = `${digits.format(Math.floor(minutes / 60))}:${digits.format(minutes % 60)}`;
-      parts.clock.forEach(el => { if (el.textContent !== text) el.textContent = text; });
+      parts.clock.forEach(el => { if (el.textContent !== text) el.textContent = text; el.style.opacity = (1 - dim).toFixed(2); });
     }
     for (const el of parts.steps) {
       const p = clamp((at - el.cx.top) / Math.max(1, el.cx.height - area.view));
@@ -230,13 +233,13 @@ export function mountFilm(root, options = {}) {
     if (Math.abs(goal - y) < 0.4) y = goal;
     const moving = y !== goal;
     const progress = clamp((y - area.top) / Math.max(1, area.height - area.view));
-    dress(y, progress);
+    const at = stopAt(stops, y);
+    dress(y, progress, at);
     followThread(y);
 
     if (renderer?.ready && visible) {
       if (!born) born = now;
       if (!calm && !still) time += Math.min(dt, 100) / 1000;
-      const at = stopAt(stops, y);
       const key = hand ?? at.key;
       const covered = at.dim > 0.97;
       const [camera, target, lens, state, light, focus, shift] = cameraAt(scene.keys, calm ? Math.round(key) : key);
@@ -252,7 +255,7 @@ export function mountFilm(root, options = {}) {
           target, lens, state, focus, time,
           light: light * (0.45 + 0.55 * rise),
           dim: at.dim,
-          offset: tall ? [0, -0.62 * (1 - at.dim * 0.5)] : [(rtl ? shift : -shift) * at.side, 0],
+          offset: centred ? [0, 0] : tall ? [0, -0.62 * (1 - at.dim * 0.5)] : [(rtl ? shift : -shift) * at.side, 0],
         }, { width: canvas.clientWidth, height: canvas.clientHeight, scale: moving ? scale : Math.min(0.62, scale * (calm || still ? 1.5 : 1)), ratio: Math.min(2, devicePixelRatio) });
         drawn = signature;
         if (!shown) { shown = true; root.dataset.cxPlaying = ''; }

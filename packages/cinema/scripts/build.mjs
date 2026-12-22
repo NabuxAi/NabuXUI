@@ -1,13 +1,14 @@
 /**
  * Builds what a site needs, into public/ (committed, because the playground image has no Node step for it):
  *   cinema.js cinema.css fonts/ posters/ and the six demonstration films in three languages.
- *   node scripts/build.mjs [--posters]     posters need a Chrome with a GPU, so they are opt-in
+ *   node scripts/build.mjs [--posters[=seal,hall]]     posters need a Chrome with a GPU, so they are opt-in
  */
 import { cp, mkdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { gzipSync } from 'node:zlib';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
 import { films } from '../films/index.js';
+import { galleryFile, renderGallery } from '../src/gallery.js';
 import { renderDocument } from '../src/page.js';
 import { scenes } from '../src/scenes/index.js';
 import { root } from './browser.mjs';
@@ -43,13 +44,15 @@ await build({ entryPoints: [join(root, 'src/cinema.css')], outfile: join(out, 'c
 await rm(join(out, 'fonts'), { recursive: true, force: true });
 await cp(join(root, 'fonts'), join(out, 'fonts'), { recursive: true });
 for (const film of films) for (const lang of ['en', 'fa', 'ar']) await writeFile(join(out, `${film.slug}.${lang}.html`), renderDocument(film.in(lang)));
+for (const lang of ['en', 'fa', 'ar']) await writeFile(join(out, galleryFile(lang)), renderGallery(films, scenes, lang));
 
-if (process.argv.includes('--posters')) {
+const posters = process.argv.find(a => a.startsWith('--posters'));
+if (posters) {
   const { renderPosters } = await import('./posters.mjs');
-  await renderPosters(join(out, 'posters'));
+  await renderPosters(join(out, 'posters'), posters.split('=')[1]?.split(','));
 }
 const missing = [];
-for (const name of Object.keys(scenes)) for (const tail of ['', '-tall']) await stat(join(out, `posters/${name}${tail}.webp`)).catch(() => missing.push(name + tail));
+for (const name of Object.keys(scenes)) for (const tail of ['', '-ltr', '-tall']) await stat(join(out, `posters/${name}${tail}.webp`)).catch(() => missing.push(name + tail));
 if (missing.length) console.warn(`Posters missing (run with --posters): ${missing.join(', ')}`);
 for (const file of ['cinema.js', 'cinema.css']) {
   const body = await readFile(join(out, file));
