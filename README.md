@@ -146,6 +146,7 @@ pnpm showcase       # نمایشگاه React روی 5199
 packages/core      توکن‌ها، CSS لایه‌ای، رفتارهای JS، آیکون‌ها، i18n
 packages/react     @nabuxai/ui-react — کامپوننت‌های React
 packages/livewire  nabuxai/nabuxui — کامپوننت‌های Blade + پلاگین Alpine
+packages/cinema    قالب‌های سینمایی: فیلم سه‌بعدی که با اسکرول جلو می‌رود (`/cinema` در پلی‌گراوند)
 apps/showcase      نمایشگاه React (دموی همه‌چیز + سوییچر فریم‌ورک نمونه‌کد)
 apps/admin         پنل مدیریت دموی React
 playground         پلی‌گراوند Livewire (دموی بلوک‌ها + پنل مدیریت + RTL)

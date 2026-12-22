@@ -38,6 +38,19 @@ Route::get('/motionsites/thumbs/{slug}.webp', function (string $slug) {
     return response()->file($file, ['Content-Type' => 'image/webp', 'Cache-Control' => 'public, max-age=86400']);
 })->where('slug', '[a-z][a-z0-9-]*')->name('motionsites.thumb');
 
+// The cinema templates (packages/cinema/public): scroll-driven 3D film pages,
+// served as built. The gallery's links are relative, hence the redirect.
+Route::redirect('/cinema', '/cinema/index.html')->name('cinema');
+Route::get('/cinema/{path}', function (string $path) {
+    $file = \App\Support\Cinema::file($path);
+    abort_if($file === null, 404);
+
+    return response()->file($file, [
+        'Content-Type' => \App\Support\Cinema::type($path),
+        'Cache-Control' => str_ends_with($path, '.html') ? 'no-cache' : 'public, max-age=3600',
+    ]);
+})->where('path', '[a-z][a-z0-9./-]*')->name('cinema.file');
+
 /*
  * The admin panel (Livewire): one page per sidebar entry inside the shared
  * <x-admin.page> shell. The dashboard is complete; the rest are stubs that

@@ -1,0 +1,21 @@
+{
+  "name": "@nabuxui/cinema",
+  "version": "0.1.0",
+  "description": "Scroll-driven 3D film pages: one engine, fifteen scenes, six templates. No runtime dependencies.",
+  "type": "module",
+  "private": true,
+  "exports": {
+    ".": "./src/index.js",
+    "./page": "./src/page.js",
+    "./scenes": "./src/scenes/index.js"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "sheet": "node scripts/sheet.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12",
+    "playwright-core": "1.66.1"
+  }
+}
