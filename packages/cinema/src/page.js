@@ -33,7 +33,7 @@ const shot = ({ key, name, side, first, tall, cls = '' }, inner) => `
 </section>`;
 
 const opening = (film, extra = '') => shot({ key: 0, name: film.open.chapter ?? ' ', first: true, cls: 'cx-open' }, `
-<h1>${when(film.open.name, v => `<span class="cx-name"${/^[\x20-\x7e]+$/.test(v) ? ' dir="ltr"' : ''}>${rich(v)}</span>`)}${when(film.open.line, v => ` <span class="cx-line">${rich(v)}</span>`)}</h1>
+<h1>${when(film.open.name, v => `<span class="cx-name" style="--cx-len:${[...v.replace(/\*/g, '')].length}"${/^[\x20-\x7e]+$/.test(v) ? ' dir="ltr"' : ''}>${rich(v)}</span>`)}${when(film.open.line, v => ` <span class="cx-line">${rich(v)}</span>`)}</h1>
 ${when(film.open.text, v => `<p>${esc(v)}</p>`)}
 ${extra}${actions(button(film.open.action), button(film.open.second, 'quiet'))}`);
 
@@ -139,7 +139,7 @@ const hud = film => (film.hud === false ? '' : `
 <div class="cx-print" data-cx-progress aria-hidden="true"><i></i></div></header>`);
 
 const bar = film => when(film.bar, b => `
-<aside class="cx-bar" data-cx-bar data-cx-away><p><strong>${esc(b.title)}</strong> ${when(b.text, v => `<span>${esc(v)}</span>`)}</p>${button(b.action)}</aside>`);
+<aside class="cx-bar" data-cx-bar data-cx-away>${film.hud === false ? '<div class="cx-print" data-cx-progress aria-hidden="true"><i></i></div>' : ''}<p><strong>${esc(b.title)}</strong> ${when(b.text, v => `<span>${esc(v)}</span>`)}</p>${button(b.action)}</aside>`);
 
 /** The film as a fragment, for a page that already has its own shell. */
 export function renderFilm(film) {
@@ -149,7 +149,7 @@ export function renderFilm(film) {
   const poster = film.posters ? `<picture><source media="(max-aspect-ratio: 86/100)" srcset="${esc(film.posters.tall)}"><img class="cx-poster" src="${esc(film.posters.wide)}" alt="" fetchpriority="high"></picture>` : '';
   return `<div class="cx cx-${film.template}" lang="${esc(film.lang)}" dir="${dir}" data-cx-scene="${film.scene}"${CENTRED.has(film.template) ? ' data-cx-centred' : ''}${film.palette ? ` data-cx-palette="${esc(JSON.stringify(film.palette))}"` : ''}${film.hours ? ` data-cx-hours="${film.hours.map(Number).join('-')}"` : ''}${film.accent ? ` style="--cx-accent:${esc(film.accent)}"` : ''}>
 ${when(hud(film), v => `<div class="cx-over">${v}</div>`)}
-<div class="cx-stage" aria-hidden="true">${poster}<canvas data-cx-canvas></canvas>${when(film.hours, () => '<p class="cx-clock" data-cx-clock></p>')}</div>
+<div class="cx-stage" aria-hidden="true">${poster}<canvas data-cx-canvas></canvas><i class="cx-shade"></i>${when(film.hours, () => '<p class="cx-clock" data-cx-clock></p>')}</div>
 <div class="cx-body">${layouts[film.template](film)}</div>
 ${bar(film)}</div>`;
 }
@@ -157,7 +157,7 @@ ${bar(film)}</div>`;
 /** The film as a whole page. `base` is where cinema.js, cinema.css and the posters live. */
 export function renderDocument(film, { base = '.', head = '' } = {}) {
   const at = base.replace(/\/$/, '');
-  const posters = film.posters ?? { wide: `${at}/posters/${film.scene}${RTL.has(film.lang) || CENTRED.has(film.template) ? '' : '-ltr'}.webp`, tall: `${at}/posters/${film.scene}-tall.webp` };
+  const posters = film.posters ?? { wide: `${at}/posters/${film.scene}${CENTRED.has(film.template) ? '-mid' : RTL.has(film.lang) ? '' : '-ltr'}.webp`, tall: `${at}/posters/${film.scene}-tall.webp` };
   return `<!doctype html>
 <html lang="${esc(film.lang)}" dir="${RTL.has(film.lang) ? 'rtl' : 'ltr'}">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#04040b">

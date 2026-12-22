@@ -9,7 +9,7 @@ namespace App\Support;
  */
 class Cinema
 {
-    private const FILE = '~^(?:[a-z]+(?:\.(?:en|fa|ar))?\.html|cinema\.(?:js|css)|fonts/[a-z-]+\.woff2|posters/[a-z-]+\.webp)$~';
+    private const FILE = '~^(?:[a-z]+(?:\.(?:en|fa|ar))?\.html|(?:cinema\.css|(?:cinema|film|render)\.js)|fonts/[a-z-]+\.woff2|posters/[a-z-]+\.webp)$~';
 
     private const TYPES = [
         'html' => 'text/html; charset=utf-8',

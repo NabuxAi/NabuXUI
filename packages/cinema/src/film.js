@@ -15,6 +15,9 @@ const clamp = (v, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const ease = v => v * v * (3 - 2 * v);
 const lerp = (a, b, k) => (Array.isArray(a) ? a.map((v, i) => v + (b[i] - v) * k) : a + (b - a) * k);
 
+/** Keys are framed for words on the right; mirrored, the subject needs a little less room. */
+export const shiftFor = (shift, rtl) => (rtl ? shift : -0.8 * shift);
+
 /** Camera at a fractional key: 1.5 is half way from the second key to the third. */
 export const cameraAt = (keys, k) => {
   const at = clamp(k, 0, keys.length - 1);
@@ -255,7 +258,7 @@ export function mountFilm(root, options = {}) {
           target, lens, state, focus, time,
           light: light * (0.45 + 0.55 * rise),
           dim: at.dim,
-          offset: centred ? [0, 0] : tall ? [0, -0.62 * (1 - at.dim * 0.5)] : [(rtl ? shift : -shift) * at.side, 0],
+          offset: centred ? [0, 0] : tall ? [0, -0.62 * (1 - at.dim * 0.5)] : [shiftFor(shift, rtl) * at.side, 0],
         }, { width: canvas.clientWidth, height: canvas.clientHeight, scale: moving ? scale : Math.min(0.62, scale * (calm || still ? 1.5 : 1)), ratio: Math.min(2, devicePixelRatio) });
         drawn = signature;
         if (!shown) { shown = true; root.dataset.cxPlaying = ''; }
