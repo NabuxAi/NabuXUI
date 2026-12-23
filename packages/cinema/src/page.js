@@ -32,8 +32,11 @@ const shot = ({ key, name, side, first, tall, cls = '' }, inner) => `
 <div class="cx-say${side === -1 ? ' cx-far' : ''}" data-cx-say${first ? ' data-cx-first' : ''}>${inner}</div>
 </section>`;
 
+// How wide a name sets, in ems and never less than it really is, so that it fills the column without leaving it.
+export const nameWidth = name => [...name.replace(/\*/g, '')].reduce((sum, c) => sum + (/[mwMW]/.test(c) ? .9 : /[ijlrtfI.,:'’ ]/.test(c) ? .33 : /[A-Z0-9]/.test(c) ? .68 : .56), 0);
+
 const opening = (film, extra = '') => shot({ key: 0, name: film.open.chapter ?? ' ', first: true, cls: 'cx-open' }, `
-<h1>${when(film.open.name, v => `<span class="cx-name" style="--cx-len:${[...v.replace(/\*/g, '')].length}"${/^[\x20-\x7e]+$/.test(v) ? ' dir="ltr"' : ''}>${rich(v)}</span>`)}${when(film.open.line, v => ` <span class="cx-line">${rich(v)}</span>`)}</h1>
+<h1>${when(film.open.name, v => `<span class="cx-name" style="--cx-em:${nameWidth(v).toFixed(2)}"${/^[\x20-\x7e]+$/.test(v) ? ' dir="ltr"' : ''}>${rich(v)}</span>`)}${when(film.open.line, v => ` <span class="cx-line">${rich(v)}</span>`)}</h1>
 ${when(film.open.text, v => `<p>${esc(v)}</p>`)}
 ${extra}${actions(button(film.open.action), button(film.open.second, 'quiet'))}`);
 
