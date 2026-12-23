@@ -1,9 +1,9 @@
 import { esc } from './page.js';
 
 const WORDS = {
-  en: { title: 'Cinema templates', line: 'Six ways to film a product', text: 'Each page is one 3D scene that follows the reader’s scroll. No video files, no libraries, sixteen kilobytes of script.', open: 'Watch', scenes: 'Fifteen scenes', scenesText: 'Any template can be shot with any of these.', home: 'NabuXUI' },
-  fa: { title: 'قالب‌های سینمایی', line: 'شش راه برای فیلم کردن یک محصول', text: 'هر صفحه یک صحنه‌ی سه‌بعدی است که با اسکرول خواننده جلو می‌رود؛ بدون فایل ویدئو، بدون کتابخانه، با شانزده کیلوبایت اسکریپت.', open: 'تماشا', scenes: 'پانزده صحنه', scenesText: 'هر قالب را می‌شود با هرکدام از این صحنه‌ها ساخت.', home: 'NabuXUI' },
-  ar: { title: 'قوالب سينمائية', line: 'ست طرق لتصوير منتج', text: 'كل صفحة مشهد ثلاثي الأبعاد يتبع تمرير القارئ؛ بلا ملفات فيديو ولا مكتبات، وبستة عشر كيلوبايت من الشيفرة.', open: 'شاهد', scenes: 'خمسة عشر مشهدًا', scenesText: 'يمكن تصوير أي قالب بأي مشهد منها.', home: 'NabuXUI' },
+  en: { title: 'Cinema templates', line: 'Six ways to film a product', text: 'Each page is one 3D scene that follows the reader’s scroll. No video files, no libraries, eighteen kilobytes of script.', open: 'Watch', scenes: 'Eighteen scenes', scenesText: 'Any template can be shot with any of these.', home: 'NabuXUI' },
+  fa: { title: 'قالب‌های سینمایی', line: 'شش راه برای فیلم کردن یک محصول', text: 'هر صفحه یک صحنه‌ی سه‌بعدی است که با اسکرول خواننده جلو می‌رود؛ بدون فایل ویدئو، بدون کتابخانه، با هجده کیلوبایت اسکریپت.', open: 'تماشا', scenes: 'هجده صحنه', scenesText: 'هر قالب را می‌شود با هرکدام از این صحنه‌ها ساخت.', home: 'NabuXUI' },
+  ar: { title: 'قوالب سينمائية', line: 'ست طرق لتصوير منتج', text: 'كل صفحة مشهد ثلاثي الأبعاد يتبع تمرير القارئ؛ بلا ملفات فيديو ولا مكتبات، وبثمانية عشر كيلوبايت من الشيفرة.', open: 'شاهد', scenes: 'ثمانية عشر مشهدًا', scenesText: 'يمكن تصوير أي قالب بأي مشهد منها.', home: 'NabuXUI' },
 };
 const ABOUT = {
   object: { en: ['One object', 'A single thing turned in the light, with room beside it for a few words.'], fa: ['یک شیء', 'یک چیز که در نور می‌چرخد و کنارش جا برای چند جمله هست.'], ar: ['قطعة واحدة', 'شيء واحد يدور في الضوء، وبجانبه مساحة لكلمات قليلة.'] },
