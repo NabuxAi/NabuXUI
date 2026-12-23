@@ -42,6 +42,7 @@
 .cx-shot.cx-tall{min-height:180svh}
 .cx-open,.cx-close{min-height:125svh}
 .cx-say{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:96px var(--cx-gut);text-shadow:0 1px 26px rgb(4 4 11/.75);will-change:opacity,transform}
+.cx-say p{text-shadow:0 0 3px rgb(4 4 11/.95),0 0 10px rgb(4 4 11/.9),0 0 26px rgb(4 4 11/.8)} /* small words stay readable over a bright edge of the scene */
 .cx-say>*{width:min(44vw,720px)}
 .cx-far{align-items:flex-end}
 @media(max-aspect-ratio:86/100){
