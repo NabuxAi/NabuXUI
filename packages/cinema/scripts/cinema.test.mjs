@@ -74,3 +74,13 @@ test('an unknown template or scene is named in the error', () => {
   assert.throws(() => renderFilm({ template: 'opera', scene: 'seal' }), /opera/);
   assert.throws(() => renderFilm({ template: 'object', scene: 'teapot' }), /teapot/);
 });
+
+test('a name is never set wider than its column', async () => {
+  const { nameWidth } = await import('../src/page.js');
+  // Real widths in ems at the weights the film uses, measured in a browser.
+  const real = { 'Nabu**OS**': 3.53, 'Nabu**CRM**': 4.43, 'Nabu**Form**': 4.67, 'Nabu**Writer**': 5.12, 'Zoey**HQ**': 3.43, 'Mr **ChatGPT**': 5.36, 'Nabu **Commander**': 8.2, 'Creative **Studio**': 6.62 };
+  for (const [name, width] of Object.entries(real)) {
+    assert.ok(nameWidth(name) >= width, `${name} would leave its column`);
+    assert.ok(nameWidth(name) < width * 1.12, `${name} would be set too small`);
+  }
+});
