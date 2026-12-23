@@ -1,6 +1,6 @@
 # @nabuxui/cinema
 
-Scroll-driven 3D film pages. One engine, fifteen scenes, six templates, three languages. No video files and no
+Scroll-driven 3D film pages. One engine, eighteen scenes, six templates, three languages. No video files and no
 runtime dependencies: a page loads about 16 KB of script and one poster.
 
 Live: `/cinema` in the playground.

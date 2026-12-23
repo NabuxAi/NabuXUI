@@ -1,8 +1,11 @@
 import bell from './bell.js';
 import car from './car.js';
+import chain from './chain.js';
 import city from './city.js';
 import cloche from './cloche.js';
+import coins from './coins.js';
 import hall from './hall.js';
+import house from './house.js';
 import moon from './moon.js';
 import rings from './rings.js';
 import road from './road.js';
@@ -14,4 +17,4 @@ import stairs from './stairs.js';
 import stylus from './stylus.js';
 import tablets from './tablets.js';
 
-export const scenes = { bell, car, city, cloche, hall, moon, rings, road, run, scale, scroll, seal, stairs, stylus, tablets };
+export const scenes = { bell, car, chain, city, cloche, coins, hall, house, moon, rings, road, run, scale, scroll, seal, stairs, stylus, tablets };

@@ -33,6 +33,7 @@
 .cx p{text-wrap:pretty}
 .cx-name{display:block;font-size:min(clamp(64px,12.5vw,196px),calc(min(44vw,720px)/var(--cx-em,3.6)));line-height:1.05;font-family:"Cinema Latin","Cinema Arabic",sans-serif;letter-spacing:-.045em}
 .cx-name[dir=ltr]{width:max-content;max-width:100%}
+.cx-name:not([dir=ltr]){letter-spacing:0;font-family:"Cinema Arabic","Cinema Latin",sans-serif;line-height:1.3} /* joined letters are never spaced */
 .cx-line{display:block;font-size:clamp(28px,3.5vw,56px);margin-top:.3em}
 .cx-line:first-child{font-size:clamp(40px,6.4vw,104px);margin:0}
 .cx-say>p,.cx-side>p{margin-top:18px;max-width:34em;font-size:clamp(17px,1.35vw,21px);color:var(--cx-mute)}
