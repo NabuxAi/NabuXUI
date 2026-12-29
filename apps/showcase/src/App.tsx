@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Button, CommandPalette, Header, Kbd, NabuXUIProvider, type NavItem, SegmentedControl, ThemeSwitch, ThemeToggle, theme, Toaster } from '@nabuxai/ui-react';
+import { SpringLab } from './sections/SpringLab';
 import { HeroSection, TextSection } from './sections/intro';
 import { FrameworksSection } from './sections/frameworks';
 import { ButtonsSection, InputsSection } from './sections/actions';
@@ -51,6 +52,7 @@ const SECTIONS: Array<{ id: string; fa: string; en: string; icon: NonNullable<Na
   { id: 'pricing', fa: 'قیمت‌گذاری', en: 'Pricing', icon: 'star' },
   { id: 'notifications', fa: 'اعلان', en: 'Notifications', icon: 'bell' },
   { id: 'micro', fa: 'ریزتعامل', en: 'Micro-interactions', icon: 'heart' },
+  { id: 'spring-lab', fa: 'آزمایشگاه فنر', en: 'Spring lab', icon: 'play' },
   { id: 'transitions', fa: 'ترنزیشن صفحه', en: 'Page transitions', icon: 'arrow-right' },
   { id: 'loading', fa: 'بارگذاری', en: 'Loading', icon: 'cpu' },
   { id: 'grid', fa: 'گرید و بنتو', en: 'Grid & bento', icon: 'grid' },
@@ -235,6 +237,7 @@ export function App() {
             <PricingSection />
             <NotificationsSection />
             <MicroSection />
+            <SpringLab />
             <TransitionsSection />
             <LoadingSection />
             <GridSection />
